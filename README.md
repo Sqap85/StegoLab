@@ -14,9 +14,13 @@ StegoLab v1 biçiminde her pikselin RGB kanallarından sırayla 1–4 bit kullan
 
 Statik dosyalar doğrudan GitHub Pages üzerinde çalışır. Yerel deneme için bu dizinde `python3 -m http.server --bind 127.0.0.1 8000` çalıştırıp [yerel sayfayı](http://127.0.0.1:8000/) açın. SHA-256 hesaplaması için HTTPS veya localhost kullanın.
 
+## Katkıda bulunanlar
+
+- [Nurdan Tahsin](https://github.com/NurdanTahsin)
+
 ## Örnekler
 
 - [Mona Lisa](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) · Leonardo da Vinci, C2RMF.
 - [Türk Marşı](https://commons.wikimedia.org/wiki/File:Rondo_Alla_Turka.ogg) · W. A. Mozart, K. 331, Mutopia Project, Raul654. İlk sekiz saniye WAV biçimine dönüştürüldü.
-- [Alice’s Adventures in Wonderland](https://www.gutenberg.org/ebooks/11) · Lewis Carroll. On iki bölüm ve kısa Türkçe giriş.
+- [Alice’s Adventures in Wonderland](https://www.gutenberg.org/ebooks/11) · Lewis Carroll. İngilizce tam metin, 12 bölüm.
 - [Yıldızlı Gece](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg) · Vincent van Gogh.

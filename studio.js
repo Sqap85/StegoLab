@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const fmt=(x,n=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:n,minimumFractionDigits:n});
 const byteCount=v=>fmt(v)+' bayt';
 const mime={txt:'text/plain',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',bmp:'image/bmp',wav:'audio/wav',mp3:'audio/mpeg'};
-const examples=[null,['Alice Harikalar Diyarında','txt','secret_text.txt'],['Mozart · Türk Marşı','wav','secret_audio.wav'],['Van Gogh · Yıldızlı Gece','png','secret_image.png']];
+const examples=[null,['Alice’s Adventures in Wonderland','txt','secret_text.txt'],['Mozart · Türk Marşı','wav','secret_audio.wav'],['Van Gogh · Yıldızlı Gece','png','secret_image.png']];
 const urls={};
 function link(key,blob) {
   if(urls[key]) URL.revokeObjectURL(urls[key]);
