@@ -1,4 +1,5 @@
 import {capacity,packet,hide,reveal,measure} from './codec.js';
+import {asPNG,readPNG} from './png.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:n,minimumFractionDigits:n});
 const byteCount=v=>fmt(v)+' bayt';
@@ -56,6 +57,8 @@ function sizeCheck(file){
 }
 async function pixels(blob) {
   sizeCheck(blob);
+  const png=await readPNG(blob);
+  if(png)return png;
   const img=new Image();
   const url=URL.createObjectURL(blob);
   img.src=url;
@@ -72,14 +75,6 @@ async function pixels(blob) {
     return image;
   }catch(err){throw Error(err instanceof DOMException?'Görüntü okunamadı. Geçerli bir PNG veya JPEG seçin.':err.message)}
   finally {URL.revokeObjectURL(url)}
-}
-async function asPNG(a,w,h){
-  const cvs=document.createElement('canvas');cvs.width=w;cvs.height=h;
-  cvs.getContext('2d').putImageData(new ImageData(a,w,h),0,0);
-  const blob=await new Promise(resolve=>cvs.toBlob(resolve,'image/png'));
-  cvs.width=cvs.height=0;
-  if(!blob)throw Error('PNG üretilemedi. Daha küçük bir resim deneyin.');
-  return blob;
 }
 function pick(id,callback){
   $(id).onchange=()=>{
@@ -173,8 +168,12 @@ $('embed').onclick=()=>job('Pikseller işleniyor ve dosya doğrulanıyor…',asy
   const bytes=await packet(data,kind,ext,bits);
   const b=hide(a,bytes,bits);
   const png=await asPNG(b,width,height);
-  const check=await reveal((await pixels(png)).data);
-  if(check.data.length!==data.length||!data.every((v,i)=>check.data[i]===v))throw Error('PNG doğrulanamadı.');
+  try {
+    const check=await reveal((await readPNG(png)).data);
+    if(check.data.length!==data.length||!data.every((v,i)=>check.data[i]===v))throw Error('Veriler eşleşmedi.');
+  } catch(e) {
+    throw Error('Oluşturulan PNG doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.',{cause:e});
+  }
   const stats=measure(a,b,true);
   $('diff').src=link('diff',await asPNG(stats.diff,width,height));
   $('factor').textContent='Fark × '+fmt(stats.factor,stats.factor%1?1:0);
