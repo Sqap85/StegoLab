@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StegoLab · Görüntü işleme</title>
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#f8f4eb">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="pixels" aria-hidden="true"></span>StegoLab</div><span class="subject">Görüntü İşleme</span><a href="#about">Nasıl çalışır?</a></div></header>
+<main class="wrap">
+<div class="intro"><h1>Görüntüye veri gizleme</h1><p>Bir resme metin, ses veya başka bir görüntü ekleyin. Sonra PNG’yi açıp gizlediğiniz veriyi geri alın.</p></div>
+<div class="switch" aria-label="İşlem"><button id="write" aria-pressed="true">Veri gizle</button><button id="read" aria-pressed="false">Veri çıkar</button></div>
+<section id="encode" class="grid">
+<div class="art">
+ <figure><img id="portrait" src="samples/portrait.png" alt="Taşıyıcı görüntü, Mona Lisa"></figure>
+ <div class="caption"><div><strong id="coverTitle">Mona Lisa</strong><small id="dimensions">1.920 × 2.861 piksel</small></div>
+ <label class="pick">Görsel seç<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div>
+ <button id="restore" class="link" hidden>Mona Lisa’ya dön</button>
+</div>
+<div class="form">
+ <h2>Ne gizlemek istersiniz?</h2>
+ <div id="tabs" class="tabs"><button data-kind="1" aria-pressed="false">Metin</button><button data-kind="2" aria-pressed="true">Ses</button><button data-kind="3" aria-pressed="false">Görüntü</button></div>
+ <div class="sample">
+ <div class="row"><strong id="sourceName">Mozart · Türk Marşı</strong><button class="link" id="demo">Örneği yükle</button></div>
+ <textarea id="message" hidden aria-label="Gizlenecek metin" placeholder="Mesajınızı yazın"></textarea>
+ <audio id="player" controls preload="metadata"></audio><img id="picture" alt="Gizlenecek görüntü" hidden>
+ <div class="row"><span id="size"></span><label class="link file">Dosya seç<input id="payloadFile" type="file" accept=".wav,.mp3"></label></div>
+ </div>
+ <div class="row bits"><label for="bits">Kanal başına bit (LSB)</label><select id="bits"><option value="1">1 bit</option><option value="2">2 bit</option><option value="3">3 bit</option><option value="4">4 bit</option></select></div>
+ <div class="row"><span id="space"></span><strong id="use"></strong></div>
+ <progress max="100" value="0" aria-label="Kapasite kullanımı"></progress>
+ <button class="primary" id="embed" disabled>Sesi gizle</button>
+ <small>Dosyalarınız bu cihazda işlenir. Bu yöntem veriyi şifrelemez.</small>
+</div>
+</section>
+<section id="decode" class="panel" hidden>
+<h2>PNG’den veri çıkarma</h2>
+<p>StegoLab ile oluşturduğunuz PNG’yi seçin. Orijinal resme ihtiyacınız yok.</p>
+<div class="actions"><label class="pick">PNG seç<input id="stegoFile" type="file" accept="image/png"></label>
+<button id="last" hidden>Son görüntüyü oku</button></div>
+</section>
+<p id="notice" role="status" tabindex="-1" hidden></p>
+<section id="result" class="panel" hidden>
+<h2>Görüntü hazır</h2>
+<p>Son bitleri korumak için PNG’yi yeniden boyutlandırmadan dosya olarak paylaşın.</p>
+<div class="actions"><a id="png" class="pick" download="StegoLab.png">PNG’yi indir</a><button id="unpack">Gizlenen veriyi çıkar</button></div>
+<div id="analysis">
+<h3>Görüntü analizi</h3>
+<div class="photos"><div><img id="before" alt="Orijinal"><small>Orijinal</small></div><div><img id="after" alt="Veri gizlenmiş"><small>Veri gizlenmiş</small></div><div><img id="diff" alt="Büyütülmüş fark"><small id="factor"></small></div></div>
+<p id="stats"></p>
+<details><summary>Piksel inceleme</summary>
+<div class="row coordinates"><label>X <input type="number" id="x" min="0" value="0"></label><label>Y <input type="number" id="y" min="0" value="0"></label><button class="link" id="next">Değişen piksele git</button></div>
+<pre id="pixel"></pre></details>
+<details><summary>1–4 bit karşılaştırması</summary><p>Aynı dosya için daha çok bit kullanırsanız kapasite artar, renkler daha fazla değişebilir.</p>
+<table><thead><tr><th>LSB</th><th>Net alan (bayt)</th><th>Değişen piksel</th><th>PSNR (dB)</th></tr></thead><tbody id="comp"></tbody></table></details>
+</div>
+</section>
+<section id="output" hidden class="panel"><h2>Veri geri alındı</h2><p id="check"></p><div id="preview"></div><a class="pick" id="download">Dosyayı indir</a></section>
+<section id="about"><details><summary>Nasıl çalışır?</summary><p>Kırmızı, yeşil ve mavi kanalların her biri 8 bitlik bir sayıdır. LSB, sayının değerini en az etkileyen bittir. Kanal başına bir bit kullandığınızda 150 sayısı 151 olabilir. Böylece sekiz bitlik “a” harfi üç piksele sığar.</p><p>StegoLab dosya türü, uzunluk ve SHA-256 özeti için 52 bayt ayırır. Çıkarırken özeti tekrar hesaplar. Bu kontrol dosyadaki bozulmayı fark etmeye yarar. Gönderenin kimliğini doğrulamaz. JPEG dönüşümü son bitleri değiştirebilir.</p></details>
+<details><summary>Örneklerin kaynakları</summary>
+<p>Leonardo da Vinci, <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg">Mona Lisa</a> · C2RMF. Lewis Carroll, <a href="https://www.gutenberg.org/ebooks/11">Alice’s Adventures in Wonderland</a> · İngilizce tam metin ve Türkçe giriş. W. A. Mozart, <a href="https://commons.wikimedia.org/wiki/File:Rondo_Alla_Turka.ogg">Türk Marşı</a> · Mutopia Project, Raul654, ilk sekiz saniye. Vincent van Gogh, <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg">Yıldızlı Gece</a>.</p></details></section>
+</main></body></html>
