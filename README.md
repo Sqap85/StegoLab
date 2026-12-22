@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Görüntü steganografisi için etkileşimli bir laboratuvar</strong><br>
-  Bir resme metin, ses veya başka bir görüntü gizleyin. Hangi piksellerin değiştiğini inceleyin ve dosyanızı PNG’den geri alın.
+  Bir resme metin, ses veya başka bir görüntü gizleyin. Hangi piksellerin değiştiğini inceleyin ve dosyanızı PNG veya JPEG’den geri alın.
 </p>
 
 <p align="center">
@@ -18,14 +18,25 @@
 **Steganografi**, bir mesajın varlığını başka bir içeriğin içinde gizleme tekniğidir. StegoLab’ın ilk deneyinde sekiz saniyelik bir ses kaydını *Mona Lisa*’nın piksellerine yerleştirirsiniz. Tüm işlemler tarayıcınızda gerçekleşir. Seçtiğiniz dosyalar sunucuya gönderilmez.
 
 1. [Laboratuvarı açın](https://sqap85.github.io/StegoLab/) ve **Ses** sekmesindeki kaydı dinleyin.
-2. **Kanal başına bit (LSB)** ayarını **1 bit** olarak bırakıp **Sesi gizle** düğmesine basın.
+2. **Çıktı biçimi** için **PNG · LSB**, **Kanal başına bit** için **1 bit** seçili kalsın. **Sesi gizle** düğmesine basın.
 3. **Görüntü hazır** bölümünde iki portreyi karşılaştırın. **PNG’yi indir** ile `StegoLab.png` dosyasını kaydedin.
-4. **Veri çıkar → PNG seç** yoluyla bu dosyayı açın ve kaydı yeniden dinleyin. Orijinal portreye ihtiyacınız yok.
+4. **Veri çıkar → PNG veya JPEG seç** yoluyla bu dosyayı açın ve kaydı yeniden dinleyin. Orijinal portreye ihtiyacınız yok.
 
 > [!TIP]
-> Sonucu indirmeden denemek için **Gizlenen veriyi çıkar** düğmesini kullanın. PNG’yi paylaşırken dosya olarak gönderin. Yeniden boyutlandırma, filtreler veya JPEG’e dönüştürme işlemi gizli veriyi bozabilir.
+> Sonucu indirmeden denemek için **Gizlenen veriyi çıkar** düğmesini kullanın. Paylaşırken özgün dosyayı gönderin. Yeniden boyutlandırma, biçim dönüştürme ve JPEG’i yeniden sıkıştırma gizli veriyi bozabilir.
 
-## Portrede ne değişti?
+## Aynı deneyi JPEG ile tekrarlayın
+
+**Çıktı biçimi** menüsünden **JPEG · DCT** seçin. **Sesi gizle** düğmesine basıp **JPEG’i indir** ile `StegoLab.jpg` dosyasını kaydedin. Bu dosyayı **Veri çıkar** sekmesinde açın. Ekranda **SHA-256 doğrulandı · JPEG · DCT** ifadesini ve sekiz saniyelik kaydı göreceksiniz.
+
+| Yöntem | Verinin saklandığı yer | Mona Lisa’da net kapasite | Mozart kaydının kullandığı alan |
+| --- | --- | ---: | ---: |
+| PNG · LSB (1 bit) | Her RGB kanalının son biti | 2.059.868 bayt | %68,51 |
+| JPEG · DCT | 8 × 8 bloklardaki frekans katsayıları | 1.804.268 bayt | %78,22 |
+
+Taşıyıcı resmin biçimi ile çıktı biçimini bağımsız seçebilirsiniz. Örneğin bir JPG fotoğrafı açıp PNG üretebilirsiniz. JPEG çıktısında görüntü analizi, veriyi gizlerken yapılan değişikliklerle birlikte JPEG sıkıştırmasının etkisini de ölçer.
+
+## PNG deneyinde portrede ne değişti?
 
 Bu deneyde **3.293.739 piksel** değişti. Bu sayı portredeki piksellerin yaklaşık %60’ına karşılık geliyor. Yine de iki görüntüyü gözle ayırt etmek zor. Her renk kanalı 0 ile 255 arasında bir değer alır ve bu deneyde her kanaldaki değişim en fazla 1 oldu.
 
@@ -43,14 +54,14 @@ Sağdaki harita, iki görüntü arasındaki renk farklarını **255 kat** büyü
 
 **Hangi ayarı seçmeli?** Dosyanızın sığdığı en düşük bit sayısıyla başlayın. Daha düşük **MSE** (ortalama karesel hata) ve daha yüksek **PSNR** (tepe sinyal-gürültü oranı), orijinale daha yakın bir görüntüye işaret eder.
 
-## PNG’den dosyayı geri alın
+## PNG veya JPEG’den dosyayı geri alın
 
-StegoLab, PNG’yi açtığınızda kullanılan bit sayısını otomatik olarak bulur ve dosyanın SHA-256 özetini yeniden hesaplar. Özet eşleştiğinde metni okuyabilir, sesi dinleyebilir veya görüntüyü inceleyebilirsiniz. **Dosyayı indir** ile içeriği özgün biçiminde kaydedebilirsiniz.
+StegoLab, indirdiğiniz görüntünün biçimini otomatik olarak tanır. PNG’de kullanılan bit sayısını bulur, JPEG’de ise veriyi doğrudan katsayılardan okur. SHA-256 özeti eşleştiğinde metni okuyabilir, sesi dinleyebilir veya görüntüyü inceleyebilirsiniz. **Dosyayı indir** ile içeriği özgün biçiminde kaydedebilirsiniz.
 
 ![PNG’den çıkarılan 1.411.244 baytlık WAV kaydının SHA-256 doğrulaması, ses oynatıcısı ve indirme düğmesi](docs/screenshots/veri-cikarma.png)
 
 > [!IMPORTANT]
-> **StegoLab veriyi şifrelemez.** PNG’ye erişen biri StegoLab ile içeriği çıkarabilir. SHA-256 denetimi bozulmayı saptamaya yardımcı olur, gönderenin kimliğini doğrulamaz.
+> **StegoLab veriyi şifrelemez.** Çıktı dosyasına erişen biri StegoLab ile içeriği çıkarabilir. SHA-256 denetimi bozulmayı saptamaya yardımcı olur, gönderenin kimliğini doğrulamaz.
 
 ## Kendi deneyinizi oluşturun
 
@@ -65,13 +76,21 @@ StegoLab, PNG’yi açtığınızda kullanılan bit sayısını otomatik olarak 
 <details>
 <summary><strong>Bir görüntüye ne kadar veri sığar?</strong></summary>
 
-StegoLab v1, her pikselin üç renk kanalını sırayla kullanır ve alfa kanalını atlar. Dosya türü, uzantı, uzunluk, bit ayarı ve SHA-256 özeti gibi bilgiler için 52 baytlık bir başlık ayırır.
+Her iki yöntemde de StegoLab v1 dosya bilgileri ve SHA-256 özeti için 52 baytlık bir başlık ayırır.
+
+**PNG · LSB** her pikselin üç renk kanalını sırayla kullanır ve alfa kanalını atlar.
 
 ```text
 Net kapasite (bayt) = max(0, ⌊genişlik × yükseklik × 3 × kanal başına bit / 8⌋ − 52)
 ```
 
-1.920 × 2.861 piksellik *Mona Lisa* için 1 bit ayarında **2.059.868 bayt** kullanılabilir. Kitabın tamamı 154.451 bayt, ses kaydı 1.411.244 bayt ve *Yıldızlı Gece* 1.730.521 bayttır. Üç örneğin her biri bu ayarda tek başına portreye sığar.
+**JPEG · DCT** her 8 × 8 piksel bloğunda parlaklık ve iki renk bileşenini ayrı ayrı işler. StegoLab, [JPEG standardındaki](https://www.w3.org/Graphics/JPEG/itu-t81.pdf) ayrık kosinüs dönüşümünü ve niceleme işlemini uygular. Her bileşende 56 katsayının tek veya çift olmasına göre 7 bayt saklar. Kenarlardaki eksik blokları son pikseli tekrarlayarak tamamlar.
+
+```text
+Net kapasite (bayt) = max(0, ⌈genişlik / 8⌉ × ⌈yükseklik / 8⌉ × 21 − 52)
+```
+
+Kitabın tamamı 154.451 bayt, ses kaydı 1.411.244 bayt ve *Yıldızlı Gece* 1.730.521 bayttır. Üç örneğin her biri 1.920 × 2.861 piksellik *Mona Lisa*’ya iki yöntemle de tek başına sığar.
 
 </details>
 
@@ -94,11 +113,13 @@ Tarayıcıda [127.0.0.1:8000](http://127.0.0.1:8000/) adresini açın. Sistemini
 | [`studio.js`](studio.js) | Dosya seçimi, kapasite göstergesi, önizleme ve piksel inceleme |
 | [`codec.js`](codec.js) | LSB ile veri gizleme ve çıkarma, SHA-256 denetimi, MSE ve PSNR hesapları |
 | [`png.js`](png.js) | PNG dosyalarını renk kanallarındaki bitleri koruyarak okuma ve yazma |
+| [`jpeg.js`](jpeg.js) | JPEG kodlama, DCT katsayılarına veri yazma ve StegoLab JPEG dosyalarından veri çıkarma |
+| [`jpeg-worker.js`](jpeg-worker.js) | JPEG işlemlerini ve çıktı doğrulamasını tarayıcıda arka planda çalıştırma |
 
-[Testler](tests/png.test.mjs), hazır örneklerin PNG’den bayt bayt aynı şekilde geri alınmasını, dört bit ayarını ve bozuk verinin reddedilmesini denetler. Node.js 22 veya üzeriyle proje dizininde çalıştırın.
+[PNG](tests/png.test.mjs) ve [JPEG](tests/jpeg.test.mjs) testleri, hazır örneklerin bayt bayt aynı şekilde geri alınmasını, dört LSB ayarını, JPEG kapasite sınırını ve bozuk verinin reddedilmesini denetler. Node.js 22 veya üzeriyle proje dizininde çalıştırın.
 
 ```sh
-node --test tests/png.test.mjs
+node --test
 ```
 
 ## Örneklerin kaynakları
