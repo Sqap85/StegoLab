@@ -20,7 +20,7 @@
 1. [Laboratuvarı açın](https://sqap85.github.io/StegoLab/) ve **Ses** sekmesindeki kaydı dinleyin.
 2. **Çıktı biçimi** için **PNG · LSB**, **Kanal başına bit** için **1 bit** seçili kalsın. **Sesi gizle** düğmesine basın.
 3. **Görüntü hazır** bölümünde iki portreyi karşılaştırın. **PNG’yi indir** ile `StegoLab.png` dosyasını kaydedin.
-4. **Veri çıkar → PNG veya JPEG seç** yoluyla bu dosyayı açın ve kaydı yeniden dinleyin. Orijinal portreye ihtiyacınız yok.
+4. **Veri çıkar → Görsel seç** yoluyla bu dosyayı açın ve kaydı yeniden dinleyin. Orijinal portreye ihtiyacınız yok.
 
 > [!TIP]
 > Sonucu indirmeden denemek için **Gizlenen veriyi çıkar** düğmesini kullanın. Paylaşırken özgün dosyayı gönderin. Yeniden boyutlandırma, biçim dönüştürme ve JPEG’i yeniden sıkıştırma gizli veriyi bozabilir.
