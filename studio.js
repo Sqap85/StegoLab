@@ -1,5 +1,6 @@
-import {capacity,packet,hide,reveal,measure} from './codec.js';
+import {capacity,packet,hide,reveal,measure} from './codec.js?v=4';
 import {asPNG,readPNG} from './png.js';
+import {jpegCapacity} from './jpeg.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n=0)=>x.toLocaleString('tr-TR',{maximumFractionDigits:n,minimumFractionDigits:n});
 const byteCount=v=>fmt(v)+' bayt';
@@ -12,6 +13,22 @@ function link(key,blob) {
 }
 let kind=2, ext='wav', data, carrier, saved, loading=0, busy=false, width=1920, height=2861;
 const depth=()=>Number($('bits').value);
+const isJPEG=()=>$('format').value==='jpeg';
+function jpegJob(request){
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL('./jpeg-worker.js',import.meta.url),{type:'module'});
+    worker.onmessage=({data})=>{
+      worker.terminate();
+      if(data.error)reject(Error(data.error));
+      else resolve(data);
+    };
+    worker.onerror=()=>{
+      worker.terminate();
+      reject(Error('JPEG işlenemedi. Sayfayı yenileyip tekrar deneyin.'));
+    };
+    worker.postMessage(request);
+  });
+}
 function notice(t='') {
   $('notice').hidden=!t; $('notice').textContent=t;
 }
@@ -19,11 +36,13 @@ function clear(){
   notice(); $('result').hidden=$('output').hidden=true;
 }
 function refresh(){
-  const limit=capacity(width*height,depth()), n=data?.length||0;
+  const jpeg=isJPEG(), limit=jpeg?jpegCapacity(width,height):capacity(width*height,depth()), n=data?.length||0;
   const use=limit?n/limit*100:0;
+  $('bitSettings').hidden=jpeg;
+  $('jpegHint').hidden=!jpeg;
   $('size').textContent=byteCount(n);
-  $('space').textContent=limit<n?'Kapasite aşıldı':'Net alan · '+byteCount(limit);
-  $('use').textContent='%'+fmt(use,2);
+  $('space').textContent=limit<n?'Kapasite aşıldı · Net alan '+byteCount(limit):'Net alan · '+byteCount(limit);
+  $('use').textContent=limit?'%'+fmt(use,2):'—';
   $('use').style.color=n>limit?'#9a1932':'';
   $('embed').disabled=busy||!n||n>limit;
   $('use').title=byteCount(limit);
@@ -57,7 +76,7 @@ function sizeCheck(file){
 }
 async function pixels(blob) {
   sizeCheck(blob);
-  const png=await readPNG(blob);
+  const png=blob.type==='image/jpeg'?null:await readPNG(blob);
   if(png)return png;
   const img=new Image();
   const url=URL.createObjectURL(blob);
@@ -120,7 +139,7 @@ $('message').oninput=()=>{
   $('sourceName').textContent='Kendi metniniz';$('demo').textContent='Örneğe dön';refresh();
 };
 $('message').onfocus=()=>{if($('sourceName').textContent===examples[1][0])$('message').select()};
-$('bits').onchange=()=>{clear();refresh()};
+$('format').onchange=$('bits').onchange=()=>{clear();refresh()};
 $('demo').onclick=()=>source(kind);
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(+b.dataset.kind!==kind)source(+b.dataset.kind)});
 $('write').onclick=()=>mode(true);$('read').onclick=()=>mode(false);
@@ -164,26 +183,33 @@ $('embed').onclick=()=>job('Pikseller işleniyor ve dosya doğrulanıyor…',asy
   $('result').hidden=$('output').hidden=true;
   $('player').pause();
   if(!carrier)carrier=await pixels(await sample('cover.png'));
-  const a=carrier.data, bits=depth(), count=width*height;
+  const jpeg=isJPEG(), a=carrier.data, bits=jpeg?1:depth(), count=width*height;
   const bytes=await packet(data,kind,ext,bits);
-  const b=hide(a,bytes,bits);
-  const png=await asPNG(b,width,height);
-  try {
-    const check=await reveal((await readPNG(png)).data);
-    if(check.data.length!==data.length||!data.every((v,i)=>check.data[i]===v))throw Error('Veriler eşleşmedi.');
-  } catch(e) {
-    throw Error('Oluşturulan PNG doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.',{cause:e});
+  let b,image,check;
+  if(jpeg){
+    ({image,result:check}=await jpegJob({rgba:a,width,height,packet:bytes}));
+    b=(await pixels(image)).data;
+  }else{
+    b=hide(a,bytes,bits);
+    image=await asPNG(b,width,height);
+    check=await reveal((await readPNG(image)).data);
   }
+  if(check.data.length!==data.length || !data.every((v,i)=>check.data[i]===v))
+    throw Error('Oluşturulan dosya doğrulanamadı. Lütfen tekrar deneyin.');
   const stats=measure(a,b,true);
   $('diff').src=link('diff',await asPNG(stats.diff,width,height));
   $('factor').textContent='Fark × '+fmt(stats.factor,stats.factor%1?1:0);
   $('before').src=$('portrait').src;
-  $('after').src=$('png').href=link('png',png);
+  $('saveImage').download=jpeg?'StegoLab.jpg':'StegoLab.png';
+  $('saveImage').textContent=jpeg?'JPEG’i indir':'PNG’yi indir';
+  $('after').src=$('saveImage').href=link('image',image);
   $('stats').textContent=fmt(stats.changed)+' piksel değişti (%'+fmt(stats.changed/count*100,2)+'). En büyük kanal farkı '+stats.peak+'. MSE '+fmt(stats.mse,5)+' · PSNR '+fmt(stats.psnr,2)+' dB.';
-  saved={a,b,w:width,h:height,png};
+  if(jpeg)$('stats').textContent+=' Bu ölçümler JPEG sıkıştırmasının etkisini de içerir.';
+  saved={a,b,w:width,h:height,image};
   $('x').max=width-1;$('y').max=height-1;$('x').value=$('y').value=0;pixel();
   $('comp').replaceChildren();
-  for(let k=1;k<=4;k++){
+  $('comparison').hidden=jpeg;
+  if(!jpeg)for(let k=1;k<=4;k++){
     const cap=capacity(count,k);
     const rec=cap<data.length?null:k===bits?stats:measure(a,hide(a,await packet(data,kind,ext,k),k));
     const tr=$('comp').insertRow();
@@ -194,10 +220,18 @@ $('embed').onclick=()=>job('Pikseller işleniyor ve dosya doğrulanıyor…',asy
 });
 async function extract(file){
   $('output').hidden=true;
-  await job('PNG içindeki veri okunuyor…',async()=>{
-    const {kind:k,ext:suffix,data:body,bits}=await reveal((await pixels(file)).data);
+  await job('Görüntüdeki veri okunuyor…',async()=>{
+    sizeCheck(file);
+    const signature=new Uint8Array(await file.slice(0,3).arrayBuffer());
+    const jpeg=signature[0]===255 && signature[1]===216 && signature[2]===255;
+    let result;
+    if(jpeg)result=(await jpegJob({file})).result;
+    else if(signature[0]===137 && signature[1]===80 && signature[2]===78)
+      result=await reveal((await pixels(file)).data);
+    else throw Error('StegoLab ile oluşturduğunuz PNG veya JPEG dosyasını seçin.');
+    const {kind:k,ext:suffix,data:body,bits}=result;
     const url=link('file',new Blob([body],{type:mime[suffix]}));
-    $('check').textContent='SHA-256 doğrulandı · '+bits+' LSB · '+suffix.toUpperCase()+' · '+byteCount(body.length);
+    $('check').textContent='SHA-256 doğrulandı · '+(jpeg?'JPEG · DCT':bits+' LSB')+' · '+suffix.toUpperCase()+' · '+byteCount(body.length);
     const tag=document.createElement(['','textarea','audio','img'][k]);
     if(k===1){tag.readOnly=true;tag.value=new TextDecoder().decode(body);tag.setAttribute('aria-label','Çıkarılan metin')}
     else{tag.src=url;if(k===2)tag.controls=true;else tag.alt='Çıkarılan görüntü'}
@@ -206,6 +240,6 @@ async function extract(file){
     $('output').hidden=false;$('output').scrollIntoView({block:'start'});
   });
 }
-pick('stegoFile',extract);$('last').onclick=$('unpack').onclick=()=>extract(saved.png);
+pick('stegoFile',extract);$('last').onclick=$('unpack').onclick=()=>extract(saved.image);
 document.querySelector('a[href="#about"]').onclick=()=>document.querySelector('#about details').open=true;
 source(2);
