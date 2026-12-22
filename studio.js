@@ -160,7 +160,8 @@ $('usePng').onclick=()=>{
 };
 $('demo').onclick=()=>source(kind);
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(+b.dataset.kind!==kind)source(+b.dataset.kind)});
-$('write').onclick=()=>mode(true);$('read').onclick=()=>mode(false);
+document.querySelector('.brand').onclick=$('write').onclick=()=>mode(true);
+$('read').onclick=()=>mode(false);
 $('restore').onclick=()=>{
   clear();carrier=null;width=1920;height=2861;
   $('format').value='png';

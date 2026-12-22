@@ -6,9 +6,8 @@ a,.link{color:var(--wine)}button,input,textarea,select{font:inherit;color:inheri
 button,label.pick,.file,summary,select{cursor:pointer}button,.pick,select{background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:10px 17px;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-block}
 button:hover,.pick:hover{border-color:var(--wine)}button:disabled{opacity:.54;cursor:wait}
 .wrap{max-width:1080px;margin-inline:auto;width:91%}header{border-bottom:1px solid var(--line)}.head,.row,.caption,.actions,.tabs,.switch,.brand{display:flex;align-items:center;gap:12px}
-.head{height:74px}.brand{font: bold 30px Georgia;color:var(--wine);letter-spacing:-1px}
+.head{height:74px}.brand{font: bold 30px Georgia;color:var(--wine);letter-spacing:-1px;text-decoration:none}
 .pixels{width:9px;height:9px;background:var(--wine);box-shadow:12px 0 var(--wine),0 12px var(--wine),12px 12px #c69267;transform:translateY(-6px);margin-right:12px}
-.subject{font-size:.84rem;color:var(--muted);border-left:1px solid var(--line);padding-left:15px;margin-left:5px}
 .about-link{margin-left:auto;font-size:.9rem;text-underline-offset:4px}.intro{margin:32px 0 20px}
 h1,h2,h3{font:normal 2.6rem/1.18 Georgia,serif;letter-spacing:-.03em}h2{font-size:1.78rem}h3{font-size:1.5rem;margin-top:25px}
 p{color:var(--muted);margin:9px 0 16px}.switch{gap:26px;border-bottom:1px solid var(--line);margin-bottom:24px}
@@ -55,7 +54,7 @@ progress::-webkit-progress-bar{background:#e6dbcc}progress::-webkit-progress-val
 .actions{flex-wrap:wrap}.photos{display:flex;gap:12px;margin:15px 0;text-align:center}.photos div{flex:1;min-width:0}.photos img{object-fit:contain;width:100%;height:clamp(120px,29vw,300px);background:var(--paper)}#about{margin-top:28px}
 .github{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:50%;color:var(--wine)}
 .github:hover,.github:focus-visible{background:#eae1d0}
-.github:focus-visible{outline:2px solid var(--wine)}
+.brand:focus-visible,.github:focus-visible{outline:2px solid var(--wine)}
 @media(max-width:350px){.head{gap:6px}.about-link{font-size:.82rem}}
 details{border-top:1px solid var(--line);padding:14px 0}summary{color:var(--wine);font-weight:600}.coordinates{margin:15px 0;flex-wrap:wrap}input[type=number]{width:73px;padding:5px}
 pre{white-space:pre-wrap;font-size:.95rem}table{width:100%;font-size:.9rem}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
@@ -65,7 +64,7 @@ pre{white-space:pre-wrap;font-size:.95rem}table{width:100%;font-size:.9rem}th,td
   .sample{padding-block:12px}.sample-preview{height:clamp(100px,14svh,116px);margin:6px 0}
 }
 @media(max-width:740px){
-  .head{height:60px}.brand{font-size:25px}.subject{display:none}
+  .head{height:60px}.brand{font-size:25px}
   h1{font-size:1.95rem}h2{font-size:1.5rem}.intro{margin:22px 0 12px}.intro p{font-size:.94rem}
   .grid{grid-template-columns:minmax(0,1fr);gap:14px}
   .art{display:grid;grid-template-columns:clamp(88px,23vw,120px) minmax(0,1fr);gap:14px;align-items:center}
