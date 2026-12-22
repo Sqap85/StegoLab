@@ -1,9 +1,10 @@
 :root{--ink:#292520;--wine:#781c30;--line:#d8cebd;--paper:#f8f4eb;--muted:#655e55;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0} [hidden]{display:none!important}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 a,.link{color:var(--wine)}button,input,textarea,select{font:inherit;color:inherit}
 button,label.pick,.file,summary,select{cursor:pointer}button,.pick,select{background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:10px 17px;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-block}
 button:hover,.pick:hover{border-color:var(--wine)}button:disabled{opacity:.54;cursor:wait}
-.wrap{max-width:1080px;margin:auto;width:91%}header{border-bottom:1px solid var(--line)}.head,.row,.caption,.actions,.tabs,.switch,.brand{display:flex;align-items:center;gap:12px}
+.wrap{max-width:1080px;margin-inline:auto;width:91%}header{border-bottom:1px solid var(--line)}.head,.row,.caption,.actions,.tabs,.switch,.brand{display:flex;align-items:center;gap:12px}
 .head{height:74px}.brand{font: bold 30px Georgia;color:var(--wine);letter-spacing:-1px}
 .pixels{width:9px;height:9px;background:var(--wine);box-shadow:12px 0 var(--wine),0 12px var(--wine),12px 12px #c69267;transform:translateY(-6px);margin-right:12px}
 .subject{font-size:.84rem;color:var(--muted);border-left:1px solid var(--line);padding-left:15px;margin-left:5px}
@@ -32,7 +33,7 @@ progress::-webkit-progress-bar{background:#e6dbcc}progress::-webkit-progress-val
 .primary{width:100%;padding:14px;font-size:1rem;border:none;margin-bottom:10px}.primary:hover{background:#581224}
 .panel{padding:clamp(15px,3vw,32px);margin:18px 0}#notice{padding:14px;color:var(--wine);background:#f3e5dc;border-left:3px solid var(--wine)}
 .actions{flex-wrap:wrap}.photos{display:flex;gap:12px;margin:15px 0;text-align:center}.photos div{flex:1;min-width:0}.photos img{object-fit:contain;width:100%;height:clamp(120px,29vw,300px);background:var(--paper)}#about{margin-top:28px}
-footer{display:flex;justify-content:center;border-top:1px solid var(--line);padding:16px 0 24px}
+footer{margin-top:auto;display:grid;place-items:center;border-top:1px solid var(--line);padding:16px 0 max(16px,env(safe-area-inset-bottom))}
 .github{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--wine)}
 .github:hover,.github:focus-visible{background:#eae1d0}
 .github:focus-visible{outline:2px solid var(--wine)}
