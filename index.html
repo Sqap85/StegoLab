@@ -6,7 +6,7 @@
 <title>StegoLab · Görüntü işleme</title>
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#f8f4eb">
-<link rel="stylesheet" href="studio.css?v=4">
+<link rel="stylesheet" href="studio.css?v=5">
 <script type="module" src="studio.js?v=4"></script>
 </head>
 <body>
@@ -37,8 +37,11 @@
  <div id="tabs" class="tabs"><button data-kind="1" aria-pressed="false">Metin</button><button data-kind="2" aria-pressed="true">Ses</button><button data-kind="3" aria-pressed="false">Görüntü</button></div>
  <div class="sample">
  <div class="row"><strong id="sourceName">Mozart · Türk Marşı</strong><button class="link" id="demo">Örneği yükle</button></div>
- <textarea id="message" hidden aria-label="Gizlenecek metin" placeholder="Mesajınızı yazın"></textarea>
- <audio id="player" controls preload="metadata"></audio><img id="picture" alt="Gizlenecek görüntü" hidden>
+ <div class="sample-preview">
+  <textarea id="message" hidden aria-label="Gizlenecek metin" placeholder="Mesajınızı yazın"></textarea>
+  <audio id="player" controls preload="metadata"></audio>
+  <img id="picture" alt="Gizlenecek görüntü" hidden>
+ </div>
  <div class="row"><span id="size"></span><label class="link file">Dosya seç<input id="payloadFile" type="file" accept=".wav,.mp3"></label></div>
  </div>
  <div class="settings">
