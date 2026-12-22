@@ -34,7 +34,11 @@
 | PNG · LSB (1 bit) | Her RGB kanalının son biti | 2.059.868 bayt | %68,51 |
 | JPEG · DCT | 8 × 8 bloklardaki frekans katsayıları | 1.804.268 bayt | %78,22 |
 
-Taşıyıcı resmin biçimi ile çıktı biçimini bağımsız seçebilirsiniz. Örneğin bir JPG fotoğrafı açıp PNG üretebilirsiniz. JPEG çıktısında görüntü analizi, veriyi gizlerken yapılan değişikliklerle birlikte JPEG sıkıştırmasının etkisini de ölçer.
+Yeni bir taşıyıcı görsel yüklediğinizde StegoLab, JPG ve JPEG için **JPEG · DCT**, PNG, WebP ve BMP için **PNG · LSB** seçer. **Çıktı biçimi** menüsünden bu seçimi değiştirebilirsiniz. Gizlenecek içeriği değiştirseniz de seçiminiz korunur. Mona Lisa’ya döndüğünüzde PNG seçilir.
+
+İçerik JPEG’e sığmıyorsa ve PNG’de yeterli alan varsa **PNG’ye geç** düğmesi görünür. Düğme, içeriğin sığacağı en düşük kanal başına bit sayısını gösterir ve tıkladığınızda bu ayarı uygular.
+
+JPEG çıktısında görüntü analizi, veriyi gizlerken yapılan değişikliklerle birlikte JPEG sıkıştırmasının etkisini de ölçer.
 
 ## PNG deneyinde portrede ne değişti?
 

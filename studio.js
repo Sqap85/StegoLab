@@ -40,6 +40,15 @@ function refresh(){
   const use=limit?n/limit*100:0;
   $('bitSettings').hidden=jpeg;
   $('jpegHint').hidden=!jpeg;
+  const overflow=jpeg && n>limit;
+  const bits=overflow && [1,2,3,4].find(b=>capacity(width*height,b)>=n);
+  $('jpegInfo').hidden=overflow;
+  $('tooLarge').hidden=!overflow || !!bits;
+  $('usePng').hidden=!bits;
+  if(bits){
+    $('usePng').value=bits;
+    $('usePng').textContent='PNG’ye geç ('+bits+' bit)';
+  }
   $('size').textContent=byteCount(n);
   $('space').textContent=limit<n?'Kapasite aşıldı · Net alan '+byteCount(limit):'Net alan · '+byteCount(limit);
   $('use').textContent=limit?'%'+fmt(use,2):'—';
@@ -74,6 +83,11 @@ function sizeCheck(file){
   if(file.size>40*1024**2)throw Error('Dosya boyutu 40 MB sınırını aşıyor.');
   if(!file.size)throw Error('Dosya boş.');
 }
+async function imageFormat(file){
+  const [a,b,c]=new Uint8Array(await file.slice(0,3).arrayBuffer());
+  if(a===255 && b===216 && c===255)return 'jpeg';
+  if(a===137 && b===80 && c===78)return 'png';
+}
 async function pixels(blob) {
   sizeCheck(blob);
   const png=blob.type==='image/jpeg'?null:await readPNG(blob);
@@ -92,7 +106,7 @@ async function pixels(blob) {
     for(let i=3;i<image.data.length;i+=4)image.data[i]=255;
     cvs.width=cvs.height=0;
     return image;
-  }catch(err){throw Error(err instanceof DOMException?'Görüntü okunamadı. Geçerli bir PNG veya JPEG seçin.':err.message)}
+  }catch(err){throw Error(err instanceof DOMException?'Görüntü okunamadı. Geçerli bir PNG, JPEG, WebP veya BMP seçin.':err.message)}
   finally {URL.revokeObjectURL(url)}
 }
 function pick(id,callback){
@@ -140,16 +154,23 @@ $('message').oninput=()=>{
 };
 $('message').onfocus=()=>{if($('sourceName').textContent===examples[1][0])$('message').select()};
 $('format').onchange=$('bits').onchange=()=>{clear();refresh()};
+$('usePng').onclick=()=>{
+  $('format').value='png';$('bits').value=$('usePng').value;
+  clear();refresh();$('format').focus();
+};
 $('demo').onclick=()=>source(kind);
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(+b.dataset.kind!==kind)source(+b.dataset.kind)});
 $('write').onclick=()=>mode(true);$('read').onclick=()=>mode(false);
 $('restore').onclick=()=>{
   clear();carrier=null;width=1920;height=2861;
+  $('format').value='png';
   $('portrait').src='samples/portrait.png';$('coverTitle').textContent='Mona Lisa';
   $('dimensions').textContent='1.920 × 2.861 piksel';$('restore').hidden=true;refresh();
 };
 pick('coverFile',f=>job('Görüntü okunuyor…',async()=>{
+  const format=await imageFormat(f);
   const newImage=await pixels(f);clear();carrier=newImage;
+  $('format').value=format||'png';
   width=carrier.width;height=carrier.height;
   $('portrait').src=link('portrait',f);$('coverTitle').textContent=f.name;
   $('dimensions').textContent=fmt(width)+' × '+fmt(height)+' piksel';$('restore').hidden=false;
@@ -222,11 +243,11 @@ async function extract(file){
   $('output').hidden=true;
   await job('Görüntüdeki veri okunuyor…',async()=>{
     sizeCheck(file);
-    const signature=new Uint8Array(await file.slice(0,3).arrayBuffer());
-    const jpeg=signature[0]===255 && signature[1]===216 && signature[2]===255;
+    const format=await imageFormat(file);
+    const jpeg=format==='jpeg';
     let result;
     if(jpeg)result=(await jpegJob({file})).result;
-    else if(signature[0]===137 && signature[1]===80 && signature[2]===78)
+    else if(format==='png')
       result=await reveal((await pixels(file)).data);
     else throw Error('StegoLab ile oluşturduğunuz PNG veya JPEG dosyasını seçin.');
     const {kind:k,ext:suffix,data:body,bits}=result;

@@ -7,7 +7,7 @@
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#f8f4eb">
 <link rel="stylesheet" href="studio.css?v=5">
-<script type="module" src="studio.js?v=4"></script>
+<script type="module" src="studio.js?v=5"></script>
 </head>
 <body>
 <header><div class="wrap head">
@@ -47,7 +47,11 @@
  <div class="settings">
   <label>Çıktı biçimi<select id="format"><option value="png">PNG · LSB</option><option value="jpeg">JPEG · DCT</option></select></label>
   <label id="bitSettings">Kanal başına bit<select id="bits"><option value="1">1 bit</option><option value="2">2 bit</option><option value="3">3 bit</option><option value="4">4 bit</option></select></label>
-  <small id="jpegHint" hidden>Her 8 × 8 piksel bloğu 21 bayt taşır. JPEG’i yeniden sıkıştırmayın.</small>
+  <small id="jpegHint" aria-live="polite" hidden>
+   <span id="jpegInfo">Her 8 × 8 piksel bloğu 21 bayt taşır. JPEG’i yeniden sıkıştırmayın.</span>
+   <button class="link" id="usePng" hidden></button>
+   <span id="tooLarge" hidden>Daha büyük bir görsel veya daha küçük bir içerik seçin.</span>
+  </small>
  </div>
  <div class="row" aria-live="polite"><span id="space"></span><strong id="use"></strong></div>
  <progress max="100" value="0" aria-label="Kapasite kullanımı"></progress>
