@@ -33,7 +33,7 @@ progress::-webkit-progress-bar{background:#e6dbcc}progress::-webkit-progress-val
 .panel{padding:clamp(15px,3vw,32px);margin:18px 0}#notice{padding:14px;color:var(--wine);background:#f3e5dc;border-left:3px solid var(--wine)}
 .actions{flex-wrap:wrap}.photos{display:flex;gap:12px;margin:15px 0;text-align:center}.photos div{flex:1;min-width:0}.photos img{object-fit:contain;width:100%;height:clamp(120px,29vw,300px);background:var(--paper)}#about{margin-top:28px}
 footer{display:flex;justify-content:center;border-top:1px solid var(--line);padding:16px 0 24px}
-.github{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink)}
+.github{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--wine)}
 .github:hover,.github:focus-visible{background:#eae1d0}
 .github:focus-visible{outline:2px solid var(--wine)}
 details{border-top:1px solid var(--line);padding:14px 0}summary{color:var(--wine);font-weight:600}.coordinates{margin:15px 0;flex-wrap:wrap}input[type=number]{width:73px;padding:5px}
