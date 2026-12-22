@@ -31,7 +31,11 @@ progress{appearance:none;height:10px;width:100%;border:none;border-radius:8px;ov
 progress::-webkit-progress-bar{background:#e6dbcc}progress::-webkit-progress-value{background:var(--wine)}
 .primary{width:100%;padding:14px;font-size:1rem;border:none;margin-bottom:10px}.primary:hover{background:#581224}
 .panel{padding:clamp(15px,3vw,32px);margin:18px 0}#notice{padding:14px;color:var(--wine);background:#f3e5dc;border-left:3px solid var(--wine)}
-.actions{flex-wrap:wrap}.photos{display:flex;gap:12px;margin:15px 0;text-align:center}.photos div{flex:1;min-width:0}.photos img{object-fit:contain;width:100%;height:clamp(120px,29vw,300px);background:var(--paper)}#about{margin:28px 0 65px}
+.actions{flex-wrap:wrap}.photos{display:flex;gap:12px;margin:15px 0;text-align:center}.photos div{flex:1;min-width:0}.photos img{object-fit:contain;width:100%;height:clamp(120px,29vw,300px);background:var(--paper)}#about{margin-top:28px}
+footer{display:flex;justify-content:center;border-top:1px solid var(--line);padding:16px 0 24px}
+.github{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink)}
+.github:hover,.github:focus-visible{background:#eae1d0}
+.github:focus-visible{outline:2px solid var(--wine)}
 details{border-top:1px solid var(--line);padding:14px 0}summary{color:var(--wine);font-weight:600}.coordinates{margin:15px 0;flex-wrap:wrap}input[type=number]{width:73px;padding:5px}
 pre{white-space:pre-wrap;font-size:.95rem}table{width:100%;font-size:.9rem}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 @media(max-width:740px){.head{height:60px}.brand{font-size:25px}.subject{display:none}h1{font-size:1.95rem}h2{font-size:1.5rem}.intro{margin:22px 0 12px}.intro p{font-size:.94rem}.grid{grid-template-columns:1fr;gap:16px}.art{display:grid;grid-template-columns:100px 1fr;gap:17px;align-items:center}figure{min-height:139px}.caption{display:block;margin:0}.caption div{max-width:100%}.caption .pick{margin-top:12px;font-size:.85rem;padding:7px 13px}.switch{margin-bottom:15px}.art .link{grid-column:1/-1}.tabs{margin:12px 0}.sample{padding:12px}.photos{gap:6px}.row{font-size:.87rem;gap:6px}small{font-size:.8rem}table{font-size:.77rem}th,td{padding:4px}pre{font-size:.82rem}}
