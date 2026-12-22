@@ -98,6 +98,27 @@ Kitabın tamamı 154.451 bayt, ses kaydı 1.411.244 bayt ve *Yıldızlı Gece* 1
 
 </details>
 
+<details>
+<summary><strong>52 baytlık başlık yapısı</strong></summary>
+
+StegoLab, bir harf de gizleseniz bir kitabın tamamını da gizleseniz **dosyanın başına yalnızca bir kez 52 baytlık başlık ekler**. Başlıktaki uzunluk alanı, ardından kaç bayt okunacağını belirtir. Böylece son pikselde hangi renk kanallarının kullanılmadığını ayrıca kaydetmeye gerek kalmaz.
+
+### Başlıkta hangi bilgiler var?
+
+PNG ve JPEG aynı paket yapısını kullanır. Aşağıdaki konumlar gizlenen paketin başından itibaren sıfırdan sayılır.
+
+| Bayt konumu | Boyut | Alan | İçeriği |
+| --- | ---: | --- | --- |
+| 0–3 | 4 bayt | Tanımlayıcı | StegoLab paketinin başlangıcını belirten `SLAB` karakterleri |
+| 4 | 1 bayt | Sürüm | StegoLab v1 için `1` |
+| 5 | 1 bayt | Bit sayısı | PNG’de renk kanalı başına `1`–`4` bit, JPEG’de seçilen katsayı başına `1` bit |
+| 6 | 1 bayt | İçerik türü | Metin için `1`, ses için `2`, görüntü için `3` |
+| 7–11 | 5 bayt | Dosya uzantısı | `txt`, `wav` veya `png` gibi bir uzantı. Kalan baytlar sıfırla doldurulur. |
+| 12–19 | 8 bayt | Veri uzunluğu | Başlık hariç, gizlenen dosyanın bayt cinsinden boyutu |
+| 20–51 | 32 bayt | SHA-256 özeti | Başlığın ilk 20 baytıyla dosya içeriğinin art arda eklenmesiyle hesaplanan özet |
+
+</details>
+
 ## Yerel geliştirme
 
 StegoLab, HTML, CSS ve JavaScript modülleriyle çalışan statik bir web uygulamasıdır. Paket kurulumu veya derleme gerektirmez. Python 3 ile yerel bir sunucu başlatabilirsiniz.
