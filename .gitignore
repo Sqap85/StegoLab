@@ -1,0 +1,22 @@
+# Yerel ayarlar ve geçici dosyalar
+.DS_Store
+Thumbs.db
+~$*
+.env
+.env.*
+!.env.example
+
+# Yerel geliştirme ve test çıktıları
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+coverage/
+test-results/
+playwright-report/
+
+# Ders sunumları ve proje arşivleri
+/presentation/
+*.pptx
+*.pdf
+*.zip
